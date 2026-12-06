@@ -204,14 +204,15 @@ $inisialWakil = strtoupper(substr(trim($wakil['nama'] ?? 'W'), 0, 2));
     border-color: #fde047; 
   }
   
-  /* FOTO / AVATAR PEMENANG */
+/* FOTO / AVATAR PEMENANG (PAS FOTO POTRET 3:4 DI TENGAH KARTU) */
   .winner-media {
     width: 100%;
-    height: 240px;
+    max-width: 235px; /* Lebar dibatasi agar proporsional dengan tinggi 3:4 */
+    aspect-ratio: 3 / 4; /* Bentuk tegak lurus seperti pas foto */
     border-radius: 18px;
     border: 3px solid var(--accent-gold);
-    box-shadow: 0 8px 22px rgba(0, 0, 0, 0.3);
-    margin: 14px 0 18px 0;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.35);
+    margin: 16px auto 18px auto; /* 'auto' menempatkan bingkai tepat di tengah */
     overflow: hidden;
     background: linear-gradient(135deg, #064e3b 0%, #022c22 100%);
     display: flex;
@@ -223,7 +224,7 @@ $inisialWakil = strtoupper(substr(trim($wakil['nama'] ?? 'W'), 0, 2));
     width: 100%; 
     height: 100%; 
     object-fit: cover; 
-    object-position: top center;
+    object-position: center 12%; /* Kepala, peci, kerudung, dan pose tangan masuk utuh */
   }
 
   .winner-avatar {

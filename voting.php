@@ -191,22 +191,24 @@ if ($s['sudah_voting'] || ($s['status_vote'] ?? 'belum') === 'sudah') {
     animation: popIn 0.25s ease-out;
   }
 
-  /* Area Foto / Avatar */
+ /* Area Foto / Avatar (Tampil Penuh dari Kepala hingga Dada) */
   .foto-wrapper {
-    height: 240px;
-    background: linear-gradient(180deg, #e2e8f0 0%, #f8fafc 100%);
+    width: 100%;
+    aspect-ratio: 3 / 4; /* Rasio pas foto vertikal penuh tanpa dibatasi max-height */
+    background: linear-gradient(135deg, #ecfdf5 0%, #e2e8f0 100%);
     position: relative;
     overflow: hidden;
     display: flex;
     align-items: center;
     justify-content: center;
+    padding: 0;
   }
 
   .card-img-top { 
     width: 100%;
     height: 100%; 
     object-fit: cover; 
-    object-position: top center;
+    object-position: center 12%; /* Pas untuk pas foto (rambut aman) sekaligus foto berjarak */
   }
 
   .avatar-placeholder {
